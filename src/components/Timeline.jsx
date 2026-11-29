@@ -14,7 +14,7 @@ const milestones = [
     note: "First steps into project management and team coordination across two active clubs.",
   },
  {
-    date: "Sep 2025",
+    date: "Sep 2025 – Jun 2026",
     title: "Stepped up to Lead across Two Clubs",
     org: "Electronic Games & VR Club · Drone Club",
     note: "Promoted to PM Lead and Co-Lead simultaneously. Responsible workshops coordinator, managed 20+ members, and maintained 100% team accountability.",

@@ -74,6 +74,8 @@ body {
 ::-webkit-scrollbar-thumb:hover { background: var(--ink3); }
 ::selection { background: var(--accent-dim); color: var(--ink); }
 
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
@@ -354,3 +356,8 @@ body {
   .project-row__arrow { display: none; }
 }
 @media (min-width: 621px) { .nav-menu-btn { display: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
