@@ -31,7 +31,8 @@ const projects = [
     tags: ["Figma", "User Research", "Prototyping"],
     hl:   null,
     links: [{ label: "Figma prototype", href: "https://www.figma.com/design/QuJW0BvsIibaJiMQsTrjBI/HCI-Sanadk-Project?node-id=0-1&t=inCfBrpIviVcQKJQ-1" }],
-    image: `${import.meta.env.BASE_URL}projects/sanadk-home.jpg`,
+    image: `${import.meta.env.BASE_URL}projects/sanadk-home.png`,
+    imageFit: "contain",
     visual: "image",
   },
   {
@@ -103,7 +104,7 @@ function ProjectItem({ project, delay }) {
 function ProjectVisual({ project }) {
   if (project.visual === "image") {
     return (
-      <div className="project-visual project-visual--image">
+      <div className={`project-visual project-visual--image${project.imageFit === "contain" ? " project-visual--contain" : ""}`}>
         <img src={project.image} alt={`${project.name} interface`} loading="lazy" />
       </div>
     );

@@ -1,6 +1,4 @@
-import { useState } from "react";
 import useReveal from "../hooks/useReveal.js";
-import useCountUp from "../hooks/useCountUp.js";
 
 const skills = [
   "HTML", "CSS", "JavaScript", "React", "Python", "Java", "C++", "SQL",
@@ -11,15 +9,8 @@ const exploring = [
   "Machine Learning", "Deep Learning", "Computer Vision", "AI Deployment",
 ];
 
-const stats = [
-  { n: "2", l: "Clubs Led" },
-  { n: "20+", l: "Members" },
-  { n: "77", l: "Users Researched" },
-  { n: "2027", l: "Graduating" },
-];
-
 export default function About() {
-  const [rLeft, sLeft, visLeft] = useReveal(0);
+  const [rLeft, sLeft] = useReveal(0);
   const [rRight, sRight] = useReveal(0.08);
 
   return (
@@ -39,12 +30,6 @@ export default function About() {
           ].map((p, i) => (
             <p key={i} className="body-text">{p}</p>
           ))}
-
-          <div className="stats-row stats-panel">
-            {stats.map((stat, i) => (
-              <StatCell key={stat.l} stat={stat} isLast={i === stats.length - 1} animate={visLeft} />
-            ))}
-          </div>
         </div>
 
         <div ref={rRight} style={sRight}>
@@ -60,31 +45,6 @@ export default function About() {
         </div>
       </div>
     </section>
-  );
-}
-
-function StatCell({ stat, isLast, animate }) {
-  const [hov, setHov] = useState(false);
-  const count = useCountUp(stat.n, animate);
-  return (
-    <div
-      className="stat-cell"
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-      style={{ borderRight: isLast ? "none" : undefined }}
-    >
-      <div
-        className="heading-stat"
-        style={{
-          transform: hov ? "scale(1.04)" : "scale(1)",
-          transition: "transform .25s var(--ease-spring)",
-          transformOrigin: "left center",
-        }}
-      >
-        {count}
-      </div>
-      <div className="stat-cell__label">{stat.l}</div>
-    </div>
   );
 }
 
