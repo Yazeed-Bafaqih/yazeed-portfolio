@@ -158,6 +158,10 @@ body {
 
 /* skills */
 .skill-explorer-label { font-family: var(--mono); font-size: 10px; color: var(--ink3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+.exploring-label { margin-top: 28px; }
+.skills-simple { display: flex; flex-wrap: wrap; gap: 8px; }
+.skills-simple span { font-size: 12px; font-weight: 500; padding: 7px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--ink2); }
+.skills-simple--exploring span { border-color: var(--accent-border); background: var(--accent-dim); color: var(--accent); }
 .skill-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
 .skill-group { margin-bottom: 20px; }
 .skill-group__label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
