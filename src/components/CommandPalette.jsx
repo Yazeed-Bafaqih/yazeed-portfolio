@@ -1,13 +1,15 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useAppTools } from "../context/AppToolsContext.jsx";
+import useShortcutLabel from "../hooks/useShortcutLabel.js";
 
-const EMAIL = "yazied1425@gmail.com";
+const EMAIL = "yazeed.bafaqih@gmail.com";
 
 export default function CommandPalette() {
   const { paletteOpen, closePalette, copyText, toggleTheme, theme } = useAppTools();
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const inputRef = useRef(null);
+  const shortcutLabel = useShortcutLabel();
 
   const COMMANDS = useMemo(() => [
     { id: "home", label: "Go to top", hint: "Home", action: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
@@ -17,11 +19,11 @@ export default function CommandPalette() {
     { id: "projects", label: "Go to Projects", hint: "#projects", action: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }) },
     { id: "contact", label: "Go to Contact", hint: "#contact", action: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }) },
     { id: "theme", label: `Switch to ${theme === "dark" ? "light" : "dark"} mode`, hint: "theme", action: toggleTheme },
-    { id: "cv", label: "View CV", hint: "cv.pdf", action: () => window.open("/cv.pdf", "_blank", "noopener") },
+    { id: "cv", label: "View CV", hint: "cv.pdf", action: () => window.open(`${import.meta.env.BASE_URL}cv.pdf`, "_blank", "noopener") },
     { id: "email", label: "Copy email address", hint: EMAIL, copy: EMAIL },
     { id: "mailto", label: "Send email", hint: "mailto", action: () => { window.location.href = `mailto:${EMAIL}`; } },
-    { id: "github", label: "Open GitHub", hint: "github.com", action: () => window.open("https://github.com/", "_blank", "noopener") },
-    { id: "linkedin", label: "Open LinkedIn", hint: "linkedin.com", action: () => window.open("https://linkedin.com/", "_blank", "noopener") },
+    { id: "github", label: "Open GitHub", hint: "github.com", action: () => window.open("https://github.com/Yazeed-Bafaqih", "_blank", "noopener") },
+    { id: "linkedin", label: "Open LinkedIn", hint: "linkedin.com", action: () => window.open("https://linkedin.com/in/yazeed-bafaqih-b1a449349", "_blank", "noopener") },
   ], [theme, toggleTheme]);
 
   const filtered = useMemo(() => {
@@ -90,7 +92,7 @@ export default function CommandPalette() {
           )}
         </ul>
         <p className="palette__footer">
-          <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>↵</kbd> run · <kbd>⌘</kbd><kbd>K</kbd> toggle
+          <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>↵</kbd> run · <kbd>{shortcutLabel}</kbd> toggle
         </p>
       </div>
     </div>

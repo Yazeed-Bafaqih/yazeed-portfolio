@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useAppTools } from "../context/AppToolsContext.jsx";
+import useShortcutLabel from "../hooks/useShortcutLabel.js";
 
 export default function Footer() {
   const [hov, setHov] = useState(false);
   const { openPalette } = useAppTools();
+  const shortcutLabel = useShortcutLabel();
 
   return (
     <footer className="site-footer">
@@ -11,7 +13,7 @@ export default function Footer() {
 
       <div className="site-footer__actions">
         <button type="button" className="site-footer__hint" onClick={openPalette}>
-          Press <kbd>⌘</kbd><kbd>K</kbd> for commands
+          Press <kbd>{shortcutLabel}</kbd> for commands
         </button>
         <span className="site-footer__meta">Built with React</span>
         <a

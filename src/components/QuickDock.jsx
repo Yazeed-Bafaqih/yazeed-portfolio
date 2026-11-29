@@ -1,6 +1,6 @@
 import { useAppTools } from "../context/AppToolsContext.jsx";
 
-const EMAIL = "yazied1425@gmail.com";
+const EMAIL = "yazeed.bafaqih@gmail.com";
 
 export default function QuickDock() {
   const { openPalette, copyText } = useAppTools();
@@ -13,7 +13,7 @@ export default function QuickDock() {
         onClick={openPalette}
         aria-label="Open command palette"
       >
-        <span aria-hidden>⌘</span>K
+        <span aria-hidden>⌘</span>
       </button>
       <button
         type="button"

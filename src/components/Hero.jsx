@@ -20,7 +20,7 @@ export default function Hero() {
       <div className="hero-grid">
         <div>
           <div style={anim(0.04)}>
-            <span className="hero-badge">Software Engineering · Jeddah, SA</span>
+            <span className="hero-badge">Software Engineering Student · Jeddah, SA</span>
           </div>
 
           <h1 className="heading-hero" style={anim(0.10)}>
@@ -29,13 +29,13 @@ export default function Hero() {
           </h1>
 
           <p className="hero-body" style={anim(0.22)}>
-            I'm a Software Engineering student at University of Jeddah
-            who codes, leads, and researches. I build things that work
-            and study problems worth solving. Graduating 2027.
+            I build web applications and software projects with a focus on
+            thoughtful execution, useful systems, and continuous learning.
+            Currently exploring applied AI and intelligent systems.
           </p>
 
           <div className="hero-actions" style={anim(0.28)}>
-            <Btn href="mailto:yazied1425@gmail.com" dark>Get in touch</Btn>
+            <Btn href="mailto:yazeed.bafaqih@gmail.com" dark>Get in touch</Btn>
             <Btn href={`${import.meta.env.BASE_URL}cv.pdf`}>View CV ↗</Btn>
             <Btn href="https://github.com/Yazeed-Bafaqih">GitHub ↗</Btn>
             <Btn href="https://linkedin.com/in/yazeed-bafaqih-b1a449349">LinkedIn ↗</Btn>

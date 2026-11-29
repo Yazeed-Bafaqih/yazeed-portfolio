@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import useActiveSection from "../hooks/useActiveSection.js";
 import { useAppTools } from "../context/AppToolsContext.jsx";
+import useShortcutLabel from "../hooks/useShortcutLabel.js";
 
 const LINKS = [
   { label: "About", id: "about" },
@@ -15,6 +16,7 @@ export default function Nav({ sections }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const active = useActiveSection(sections);
   const { openPalette, theme, toggleTheme } = useAppTools();
+  const shortcutLabel = useShortcutLabel();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -48,14 +50,14 @@ export default function Nav({ sections }) {
           style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: 9 }}
         >
           <span style={{
-            width: 28, height: 28, background: "var(--logo-bg)", borderRadius: 6,
+            width: 30, height: 30, background: "var(--logo-bg)", borderRadius: 8,
             display: "flex", alignItems: "center", justifyContent: "center",
             fontFamily: "var(--mono)", fontSize: 11, fontWeight: 700,
             color: "var(--logo-fg)", flexShrink: 0,
             transition: "transform .25s cubic-bezier(0.34, 1.56, 0.64, 1)",
           }}>YB</span>
           <span style={{ fontFamily: "var(--mono)", fontSize: 13, color: "var(--ink)" }}>
-            yazeed.dev
+            Yazeed Bafaqih
           </span>
         </a>
 
@@ -82,7 +84,7 @@ export default function Nav({ sections }) {
             onClick={openPalette}
             aria-label="Open command palette"
           >
-            <span>⌘K</span>
+            <span>{shortcutLabel}</span>
           </button>
 
           <button

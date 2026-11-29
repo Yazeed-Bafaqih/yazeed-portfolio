@@ -2,7 +2,7 @@ import { useState } from "react";
 import useReveal from "../hooks/useReveal.js";
 import Btn from "./Btn.jsx";
 
-const EMAIL = "yazied1425@gmail.com";
+const EMAIL = "yazeed.bafaqih@gmail.com";
 
 export default function Contact() {
   const [rLeft, sLeft] = useReveal(0);
