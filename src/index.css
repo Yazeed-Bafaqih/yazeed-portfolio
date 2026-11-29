@@ -236,6 +236,9 @@ body {
 .project-row__desc { font-size: 13px; color: var(--ink2); line-height: 1.65; max-width: 500px; margin-bottom: 12px; }
 .project-row__role { font-family: var(--mono); font-size: 10px; color: var(--accent); letter-spacing: .03em; margin: -2px 0 9px; }
 .project-row__tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.project-row__links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+.project-row__links a { color: var(--accent); font-family: var(--mono); font-size: 10px; text-decoration: none; }
+.project-row__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .project-row__arrow { font-size: 20px; color: var(--ink3); margin-top: 28px; transition: color .2s, transform .2s; }
 .project-row:hover .project-row__arrow { color: var(--accent); transform: translate(3px, -3px); }
 

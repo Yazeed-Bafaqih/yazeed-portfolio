@@ -1,76 +1,54 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import useReveal from "../hooks/useReveal.js";
 
 const projects = [
   {
     num:  "01",
     name: "TechPath",
-    desc: "Full-stack React app that generates personalized learning roadmaps using the Claude API. Built the complete frontend — dynamic routing, state management, and responsive dashboards. Project lead from April to May 2026.",
-    tags: ["React.js", "JavaScript", "Tailwind CSS"],
-    hl:   "Claude API",
-    link: "https://github.com/Yazeed-Bafaqih/TechPath",
+    role: "Team Lead · Frontend Developer",
+    desc: "AI-powered learning platform that assesses a learner's level and generates personalized technology roadmaps. I led the team and developed the frontend experience across the platform.",
+    tags: ["HTML", "CSS", "JavaScript", "Node.js"],
+    hl:   "Claude AI",
+    links: [{ label: "Repository", href: "https://github.com/Yazeed-Bafaqih/TechPath" }],
+    image: `${import.meta.env.BASE_URL}projects/techpath.png`,
+    visual: "image",
   },
   {
     num:  "02",
     name: "Sanadk",
-    desc: "UX research project on accessibility for visually impaired and wheelchair users. Surveyed 77 participants — 85% don't use assistive apps, proving it's a design problem, not a tech problem. Delivered high-fidelity Figma prototypes for a voice-first interface.",
+    role: "UX Research · Product Design",
+    desc: "Accessibility research and design project informed by a 77-participant study. The team translated the findings into a high-fidelity, voice-first support experience for visually impaired and wheelchair users.",
     tags: ["Figma", "User Research", "Prototyping"],
     hl:   null,
-    link: "https://www.figma.com/design/QuJW0BvsIibaJiMQsTrjBI/HCI-Sanadk-Project?node-id=0-1&t=inCfBrpIviVcQKJQ-1",
+    links: [{ label: "Figma prototype", href: "https://www.figma.com/design/QuJW0BvsIibaJiMQsTrjBI/HCI-Sanadk-Project?node-id=0-1&t=inCfBrpIviVcQKJQ-1" }],
+    visual: "sanadk",
   },
   {
     num:  "03",
     name: "VidToCode",
-    desc: "AI/code generation research project with a team of 4. Curated 36 YouTube tutorials across Python, Java, C++, and JavaScript. Built a preprocessing pipeline for cleaning, segmentation, and annotation, and designed an evaluation framework using CodeSim and CodeBLEU metrics.",
-    tags: ["Python", "Java", "C++", "JavaScript"],
+    role: "Reference Code Annotation Contributor",
+    desc: "Research project exploring whether spoken programming tutorials can be converted into executable code without relying on video frames or OCR. I contributed to reference code annotation and am acknowledged in the published paper.",
+    tags: ["Python", "LLMs", "CodeBLEU", "Evaluation"],
     hl:   "Research",
-    link: "https://github.com/ahmedbahaj/VidToCode",
+    links: [
+      { label: "Repository", href: "https://github.com/ahmedbahaj/VidToCode" },
+      { label: "Research paper", href: "https://ieeexplore.ieee.org/document/11722574" },
+    ],
+    visual: "vidtocode",
   },
 ];
 
-const FILTERS = ["All", "React.js", "Figma", "JavaScript"];
-
 export default function Projects() {
   const [refLabel, styleLabel] = useReveal(0);
-  const [filter, setFilter] = useState("All");
-
-  const visible = useMemo(() => {
-    if (filter === "All") return projects;
-    return projects.filter(
-      (p) =>
-        p.tags.includes(filter) ||
-        p.hl === filter ||
-        (filter === "UX" && p.tags.includes("User Research"))
-    );
-  }, [filter]);
 
   return (
     <section id="projects" className="section-pad">
       <p ref={refLabel} className="section-label" style={styleLabel}>Projects</p>
 
-      <div className="filter-bar" role="tablist" aria-label="Filter projects">
-        {FILTERS.map((f) => (
-          <button
-            key={f}
-            type="button"
-            role="tab"
-            aria-selected={filter === f}
-            className={`filter-chip${filter === f ? " is-active" : ""}`}
-            onClick={() => setFilter(f)}
-          >
-            {f}
-          </button>
-        ))}
-      </div>
-
       <div className="list-panel">
-        {visible.length === 0 ? (
-          <p className="list-empty">No projects match this filter.</p>
-        ) : (
-          visible.map((p, i) => (
-            <ProjectItem key={p.num} project={p} delay={i * 0.08} />
-          ))
-        )}
+        {projects.map((p, i) => (
+          <ProjectItem key={p.num} project={p} delay={i * 0.08} />
+        ))}
       </div>
     </section>
   );
@@ -81,11 +59,8 @@ function ProjectItem({ project, delay }) {
   const [hov, setHov] = useState(false);
 
   return (
-    <a
+    <article
       ref={r}
-      href={project.link}
-      target="_blank"
-      rel="noopener noreferrer"
       className="project-row"
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
@@ -94,9 +69,11 @@ function ProjectItem({ project, delay }) {
         ...(hov ? { "--row-lit": 1 } : {}),
       }}
     >
+      <ProjectVisual project={project} />
       <div>
         <span className="project-row__num">{project.num}</span>
         <h3 className="heading-md project-row__title">{project.name}</h3>
+        <p className="project-row__role">{project.role}</p>
         <p className="project-row__desc">{project.desc}</p>
         <div className="project-row__tags">
           {project.tags.map((t) => (
@@ -106,8 +83,40 @@ function ProjectItem({ project, delay }) {
             <span className="tag-pill tag-pill--accent">{project.hl}</span>
           )}
         </div>
+        <div className="project-row__links">
+          {project.links.map((link) => (
+            <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label} ↗
+            </a>
+          ))}
+        </div>
       </div>
-      <span className="project-row__arrow" aria-hidden>↗</span>
-    </a>
+    </article>
+  );
+}
+
+function ProjectVisual({ project }) {
+  if (project.visual === "image") {
+    return (
+      <div className="project-visual project-visual--image">
+        <img src={project.image} alt={`${project.name} interface`} loading="lazy" />
+      </div>
+    );
+  }
+
+  if (project.visual === "vidtocode") {
+    return (
+      <div className="project-visual project-visual--pipeline" aria-hidden="true">
+        <span>tutorial narration</span><b>→</b><span>LLM pipeline</span><b>→</b><span>executable code</span>
+        <div className="pipeline-code">01&nbsp; transcript<br />02&nbsp; structure<br />03&nbsp; evaluate</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="project-visual project-visual--sanadk" aria-hidden="true">
+      <div className="sanadk-orb">S</div>
+      <div><strong>Voice-first assistance</strong><span>Accessible support, designed from research.</span></div>
+    </div>
   );
 }
