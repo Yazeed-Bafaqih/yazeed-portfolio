@@ -1,4 +1,3 @@
-import { useState } from "react";
 import useReveal from "../hooks/useReveal.js";
 
 const projects = [
@@ -15,16 +14,28 @@ const projects = [
   },
   {
     num:  "02",
+    name: "Country Profile & Operations Dashboard",
+    role: "Data Analysis · Dashboard Development",
+    desc: "Prototype dashboard developed during my internship to bring country profiles and Hajj operational indicators into one interface, with clear comparisons across countries and seasons using demonstration data.",
+    tags: ["HTML", "CSS", "JavaScript", "JSON"],
+    hl:   "Dashboard",
+    links: [{ label: "Live dashboard", href: "https://yazeed-bafaqih.github.io/country-profile-operations-dashboard/" }],
+    image: `${import.meta.env.BASE_URL}projects/country-profile.png`,
+    visual: "image",
+  },
+  {
+    num:  "03",
     name: "Sanadk",
     role: "UX Research · Product Design",
     desc: "Accessibility research and design project informed by a 77-participant study. The team translated the findings into a high-fidelity, voice-first support experience for visually impaired and wheelchair users.",
     tags: ["Figma", "User Research", "Prototyping"],
     hl:   null,
     links: [{ label: "Figma prototype", href: "https://www.figma.com/design/QuJW0BvsIibaJiMQsTrjBI/HCI-Sanadk-Project?node-id=0-1&t=inCfBrpIviVcQKJQ-1" }],
-    visual: "sanadk",
+    image: `${import.meta.env.BASE_URL}projects/sanadk-home.jpg`,
+    visual: "image",
   },
   {
-    num:  "03",
+    num:  "04",
     name: "VidToCode",
     role: "Reference Code Annotation Contributor",
     desc: "Research project exploring whether spoken programming tutorials can be converted into executable code without relying on video frames or OCR. I contributed to reference code annotation and am acknowledged in the published paper.",
@@ -56,18 +67,12 @@ export default function Projects() {
 
 function ProjectItem({ project, delay }) {
   const [r, s] = useReveal(delay);
-  const [hov, setHov] = useState(false);
 
   return (
     <article
       ref={r}
       className="project-row"
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-      style={{
-        ...s,
-        ...(hov ? { "--row-lit": 1 } : {}),
-      }}
+      style={s}
     >
       <ProjectVisual project={project} />
       <div>
@@ -113,10 +118,5 @@ function ProjectVisual({ project }) {
     );
   }
 
-  return (
-    <div className="project-visual project-visual--sanadk" aria-hidden="true">
-      <div className="sanadk-orb">S</div>
-      <div><strong>Voice-first assistance</strong><span>Accessible support, designed from research.</span></div>
-    </div>
-  );
+  return null;
 }
