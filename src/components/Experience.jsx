@@ -3,16 +3,28 @@ import useReveal from "../hooks/useReveal.js";
 
 const experiences = [
   {
+    date: "Aug 2026 – Present",
+    org:  "Google Developer Groups on Campus UJ",
+    role: "Data Analyst",
+    body: "Cleaned and prepared workshop financial data using Excel and Power Query. Developed an interactive Power BI dashboard for expenses, sponsorship contributions, and key financial indicators.",
+  },
+  {
+    date: "Aug 2026 – Present",
+    org:  "Google Developer Groups on Campus UJ",
+    role: "Public Relations Member",
+    body: "Supported event reception and attendance management, helped prepare and reset event venues, and took responsibility for event preparation and on-site organization.",
+  },
+  {
     date: "Jun – Aug 2026",
     org:  "Ministry of Hajj and Umrah",
     role: "Data Analyst & Web Developer Intern",
     body: "Analyzed datasets ranging from 5,000 to more than 1.5 million records using Python, Jupyter Notebook, and Excel. Contributed to an internal web platform and built interactive components for presenting country profiles and Hajj operational indicators.",
   },
   {
-    date: "Aug 2026 – Present",
+    date: "Nov 2025 – Jul 2026",
     org:  "Google Developer Groups on Campus UJ",
-    role: "Data Analyst · Public Relations Member",
-    body: "Cleaned workshop financial data with Excel and Power Query and developed a Power BI dashboard for expenses, sponsorships, and financial indicators. Supported event reception, attendance management, venue preparation, and on-site organization.",
+    role: "Project Management Member · Previous Role",
+    body: "Coordinated logistics and QA documentation for 2 workshops. Ensured smooth on-site execution and accurate post-event reporting.",
   },
   {
     date: "Sep 2025 – Jun 2026",
@@ -26,12 +38,6 @@ const experiences = [
     role: "Project Management Co-Lead",
     body: "Managed 20+ members across 20–50 person workshops and 3-day events with 100% accountability. Coordinated logistics, timelines, and delivery.",
   },
-  {
-    date: "Nov 2025 – Jul 2026",
-    org:  "Google Developer Groups on Campus UJ",
-    role: "Project Management Member · Previous Role",
-    body: "Coordinated logistics and QA documentation for 2 workshops. Ensured smooth on-site execution and accurate post-event reporting.",
-  },
 ];
 
 export default function Experience() {
@@ -43,7 +49,7 @@ export default function Experience() {
 
       <div className="list-panel">
         {experiences.map((e, i) => (
-          <ExpItem key={e.org} exp={e} delay={i * 0.08} />
+          <ExpItem key={`${e.org}-${e.role}`} exp={e} delay={i * 0.08} />
         ))}
       </div>
     </section>
