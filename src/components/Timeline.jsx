@@ -20,10 +20,10 @@ const milestones = [
     note: "Promoted to PM Lead and Co-Lead simultaneously. Responsible workshops coordinator, managed 20+ members, and maintained 100% team accountability.",
   },
   {
-    date: "Nov 2025",
+    date: "Nov 2025 – Jul 2026",
     title: "Joined Google Developer Groups on Campus UJ",
-    org: "GDGoC · University of Jeddah",
-    note: "Coordinating logistics and QA documentation for 2 workshops.",
+    org: "Project Management Committee",
+    note: "Supported workshop logistics, quality documentation, and event delivery.",
   },
   {
     date: "Jan – May 2026",
@@ -32,7 +32,19 @@ const milestones = [
     note: "Shipped three projects in one semester — a full-stack AI app, a 77-person accessibility study, and an AI code-generation research pipeline.",
   },
   {
-    date: "2027",
+    date: "Jun – Aug 2026",
+    title: "Interned at the Ministry of Hajj and Umrah",
+    org: "Data Analyst · Web Developer",
+    note: "Worked with large operational datasets and contributed to internal web tools for the Data Analytics and Business Intelligence Center.",
+  },
+  {
+    date: "Aug 2026 – Present",
+    title: "Moved into Data and Public Relations",
+    org: "Google Developer Groups on Campus UJ",
+    note: "Built a financial Power BI dashboard and supported event reception, attendance, preparation, and organization.",
+  },
+  {
+    date: "June 2027",
     title: "Graduating",
     org: "University of Jeddah",
     note: "Completing my BSc Software Engineering — ready for what's next.",

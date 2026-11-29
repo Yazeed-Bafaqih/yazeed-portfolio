@@ -3,21 +3,33 @@ import useReveal from "../hooks/useReveal.js";
 
 const experiences = [
   {
-    date: "Sep 2025 – Present",
+    date: "Jun – Aug 2026",
+    org:  "Ministry of Hajj and Umrah",
+    role: "Data Analyst & Web Developer Intern",
+    body: "Analyzed datasets ranging from 5,000 to more than 1.5 million records using Python, Jupyter Notebook, and Excel. Contributed to an internal web platform and built interactive components for presenting country profiles and Hajj operational indicators.",
+  },
+  {
+    date: "Aug 2026 – Present",
+    org:  "Google Developer Groups on Campus UJ",
+    role: "Data Analyst · Public Relations Member",
+    body: "Cleaned workshop financial data with Excel and Power Query and developed a Power BI dashboard for expenses, sponsorships, and financial indicators. Supported event reception, attendance management, venue preparation, and on-site organization.",
+  },
+  {
+    date: "Sep 2025 – Jun 2026",
     org:  "Electronic Games & VR Club",
     role: "Project Management Lead",
     body: "Delivered 2 workshops (VR & Figma) to 16+ members with 90%+ task completion. Focused on clear ownership, structured planning, and keeping the team accountable.",
   },
   {
-    date: "Sep 2025 – Present",
+    date: "Sep 2025 – Jun 2026",
     org:  "Drone Club",
     role: "Project Management Co-Lead",
     body: "Managed 20+ members across 20–50 person workshops and 3-day events with 100% accountability. Coordinated logistics, timelines, and delivery.",
   },
   {
-    date: "Nov 2025 – Present",
+    date: "Nov 2025 – Jul 2026",
     org:  "Google Developer Groups on Campus UJ",
-    role: "Project Management Member",
+    role: "Project Management Member · Previous Role",
     body: "Coordinated logistics and QA documentation for 2 workshops. Ensured smooth on-site execution and accurate post-event reporting.",
   },
 ];
