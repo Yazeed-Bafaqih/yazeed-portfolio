@@ -44,7 +44,7 @@ const projects = [
     tags: ["Figma", "User Research", "Data Analysis", "Prototyping"],
     hl:   null,
     links: [{ label: "Figma prototype", href: "https://www.figma.com/design/QuJW0BvsIibaJiMQsTrjBI/HCI-Sanadk-Project?node-id=0-1&t=inCfBrpIviVcQKJQ-1" }],
-    image: `${import.meta.env.BASE_URL}projects/sanadk-showcase-v2.png`,
+    image: `${import.meta.env.BASE_URL}projects/sanadk-showcase-black.png`,
     visual: "image",
   },
 ];
