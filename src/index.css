@@ -136,6 +136,7 @@ body {
   background: var(--accent-dim); border: 1px solid var(--accent-border);
   color: var(--accent); border-radius: 999px; padding: 4px 12px;
   font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; margin-bottom: 28px;
+  max-width: 100%; line-height: 1.45;
 }
 .hero-body { font-size: 16px; color: var(--ink2); max-width: 500px; line-height: 1.75; margin-bottom: 40px; }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -146,6 +147,8 @@ body {
 
 /* skills */
 .skill-explorer-label { font-family: var(--mono); font-size: 10px; color: var(--ink3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+.skill-simple-group { margin-bottom: 16px; }
+.skill-simple-group__label { font-family: var(--mono); font-size: 9px; color: var(--ink3); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 8px; }
 .exploring-label { margin-top: 28px; }
 .skills-simple { display: flex; flex-wrap: wrap; gap: 8px; }
 .skills-simple span { font-size: 12px; font-weight: 500; padding: 7px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--ink2); }

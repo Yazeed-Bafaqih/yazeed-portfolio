@@ -17,7 +17,7 @@ const milestones = [
     date: "Sep 2025 – Jun 2026",
     title: "Stepped up to Lead across Two Clubs",
     org: "Electronic Games & VR Club · Drone Club",
-    note: "Promoted to PM Lead and Co-Lead simultaneously. Responsible workshops coordinator, managed 20+ members, and maintained 100% team accountability.",
+    note: "Led a 16-member committee with over 90% task completion and three technical workshops, while co-leading planning and event operations for 20+ Drone Club members and two workshops.",
   },
   {
     date: "Nov 2025 – Jul 2026",
@@ -27,15 +27,15 @@ const milestones = [
   },
   {
     date: "Jan – May 2026",
-    title: "Built TechPath, Sanadk & VidToCode",
-    org: "Project Lead · UX Researcher · Research Team",
-    note: "Shipped three projects in one semester — a full-stack AI app, a 77-person accessibility study, and an AI code-generation research pipeline.",
+    title: "Built TechPath, VidToCode & Sanadk",
+    org: "Development Team Lead · Research Contributor · UX Research",
+    note: "Led a three-member team on an eight-page learning platform, contributed to a four-member research team working with 36 tutorials, and conducted accessibility research with 77 participants.",
   },
   {
     date: "Jun – Aug 2026",
     title: "Interned at the Ministry of Hajj and Umrah",
-    org: "Data Analyst · Web Developer",
-    note: "Worked with large operational datasets and contributed to internal web tools for the Data Analytics and Business Intelligence Center.",
+    org: "Data Analysis & Web Development Intern",
+    note: "Analyzed data covering 1.5M+ pilgrims, cross-referenced 120K+ insurance records, and developed an interactive Arabic dashboard.",
   },
   {
     date: "Aug 2026 – Present",

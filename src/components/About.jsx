@@ -1,8 +1,22 @@
 import useReveal from "../hooks/useReveal.js";
 
-const skills = [
-  "HTML", "CSS", "JavaScript", "React", "Python", "Java", "C++", "SQL",
-  "Excel", "Power BI", "Power Query", "Jupyter Notebook", "Git", "GitHub", "Figma",
+const skillGroups = [
+  {
+    label: "Programming",
+    skills: ["Python", "JavaScript", "Java", "C++", "SQL"],
+  },
+  {
+    label: "Web Development",
+    skills: ["HTML5", "CSS3", "React", "Node.js", "Express.js", "REST APIs", "JSON", "Responsive Web Design"],
+  },
+  {
+    label: "Data Analysis",
+    skills: ["Excel", "Power BI", "Power Query", "Jupyter Notebook", "Pandas", "Data Cleaning", "Data Integration", "Data Visualization"],
+  },
+  {
+    label: "Tools",
+    skills: ["Git", "GitHub", "Figma"],
+  },
 ];
 
 const exploring = [
@@ -24,19 +38,24 @@ export default function About() {
           </p>
 
           {[
-            "As team lead and frontend developer for TechPath, I helped build an AI-powered learning platform that creates personalized technology roadmaps using Claude AI.",
-            "I also contributed to VidToCode, a team research project that studies how programming tutorial narration can be transformed into executable source code across four languages.",
-            "Alongside software and web development, I am developing my knowledge in machine learning, deep learning, computer vision, AI deployment, and the architecture of AI-enabled systems.",
+            "During my internship at the Ministry of Hajj and Umrah, I analyzed datasets covering 1.5M+ pilgrims, cross-referenced 120K+ insurance records, and developed an interactive Arabic dashboard for country profiles and operational indicators.",
+            "I led the three-member TechPath development team and contributed to VidToCode, a four-member AI code generation research project built around 36 programming tutorials across four languages.",
+            "Separately from my established experience, I am currently developing my knowledge in machine learning, deep learning, computer vision, AI deployment, and AI-enabled system architecture.",
           ].map((p, i) => (
             <p key={i} className="body-text">{p}</p>
           ))}
         </div>
 
         <div ref={rRight} style={sRight}>
-          <p className="skill-explorer-label">Skills</p>
-          <div className="skills-simple">
-            {skills.map((skill) => <span key={skill}>{skill}</span>)}
-          </div>
+          <p className="skill-explorer-label">Technical skills</p>
+          {skillGroups.map((group) => (
+            <div key={group.label} className="skill-simple-group">
+              <p className="skill-simple-group__label">{group.label}</p>
+              <div className="skills-simple">
+                {group.skills.map((skill) => <span key={skill}>{skill}</span>)}
+              </div>
+            </div>
+          ))}
 
           <p className="skill-explorer-label exploring-label">Currently exploring</p>
           <div className="skills-simple skills-simple--exploring">

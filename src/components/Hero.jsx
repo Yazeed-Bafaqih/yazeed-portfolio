@@ -20,7 +20,7 @@ export default function Hero() {
       <div className="hero-grid">
         <div>
           <div style={anim(0.04)}>
-            <span className="hero-badge">Software Engineering Student · Jeddah, SA</span>
+            <span className="hero-badge">Software Engineering Student · Web Development & Data Analytics</span>
           </div>
 
           <h1 className="heading-hero" style={anim(0.10)}>
@@ -29,9 +29,9 @@ export default function Hero() {
           </h1>
 
           <p className="hero-body" style={anim(0.22)}>
-            I build web applications and software projects with a focus on
-            thoughtful execution, useful systems, and continuous learning.
-            Currently exploring applied AI and intelligent systems.
+            Software Engineering student with hands-on experience in web
+            development, data analytics, and AI-related research. I build
+            responsive applications, analytical dashboards, and useful software.
           </p>
 
           <div className="hero-actions" style={anim(0.28)}>

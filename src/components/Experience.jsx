@@ -17,8 +17,8 @@ const experiences = [
   {
     date: "Jun – Aug 2026",
     org:  "Ministry of Hajj and Umrah",
-    role: "Data Analyst & Web Developer Intern",
-    body: "Analyzed datasets ranging from 5,000 to more than 1.5 million records using Python, Jupyter Notebook, and Excel. Contributed to an internal web platform and built interactive components for presenting country profiles and Hajj operational indicators.",
+    role: "Data Analysis & Web Development Intern · Analytics and Business Intelligence Center",
+    body: "Analyzed datasets covering 1.5M+ pilgrims using Python, Jupyter Notebook, and Excel; processed and cross-referenced 120K+ insurance records; and performed cleaning, validation, and analysis across healthcare, financial, and operational data. Developed an interactive Arabic dashboard for country profiles and Hajj operational indicators using HTML, CSS, JavaScript, and JSON.",
   },
   {
     date: "Nov 2025 – Jul 2026",
@@ -30,13 +30,13 @@ const experiences = [
     date: "Sep 2025 – Jun 2026",
     org:  "Electronic Games & VR Club",
     role: "Project Management Lead",
-    body: "Delivered 2 workshops (VR & Figma) to 16+ members with 90%+ task completion. Focused on clear ownership, structured planning, and keeping the team accountable.",
+    body: "Led a 16-member committee, achieved over 90% task completion, and organized three technical workshops, including VR and Figma activities.",
   },
   {
     date: "Sep 2025 – Jun 2026",
     org:  "Drone Club",
     role: "Project Management Co-Lead",
-    body: "Managed 20+ members across 20–50 person workshops and 3-day events with 100% accountability. Coordinated logistics, timelines, and delivery.",
+    body: "Coordinated 20+ members in workshop planning and event operations. Supported two workshops and multi-day student activities.",
   },
 ];
 
