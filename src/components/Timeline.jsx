@@ -52,7 +52,7 @@ const milestones = [
 ];
 
 export default function Timeline() {
-  const [refLabel, styleLabel] = useReveal(0);
+  const [refLabel, styleLabel] = useReveal(0, true);
 
   return (
     <section id="journey" className="section-pad">
@@ -67,7 +67,7 @@ export default function Timeline() {
 }
 
 function TimelineItem({ item, delay }) {
-  const [r, s] = useReveal(delay);
+  const [r, s] = useReveal(delay, true);
   return (
     <div ref={r} className="tl-item" style={s}>
       <div className="tl-dot" />

@@ -22,8 +22,6 @@ export default function Contact() {
           </p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Btn href={`mailto:${EMAIL}`} dark>Send an email</Btn>
-            <Btn href="https://linkedin.com/in/yazeed-bafaqih-b1a449349">LinkedIn</Btn>
-            <Btn href="https://github.com/Yazeed-Bafaqih">GitHub</Btn>
           </div>
         </div>
       </div>

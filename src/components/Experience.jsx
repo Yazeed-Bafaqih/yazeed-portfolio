@@ -70,7 +70,6 @@ function ExpItem({ exp, delay }) {
         display: "grid", gridTemplateColumns: "120px 1fr",
         gap: "0 24px", padding: "24px 12px 24px 0",
         marginLeft: hov ? 4 : 0,
-        borderBottom: "1px solid var(--border)",
         borderRadius: hov ? 8 : 0,
         background: hov ? "var(--surface)" : "transparent",
         boxShadow: hov ? "var(--shadow-sm)" : "none",

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 
-export default function useReveal(delay = 0) {
+export default function useReveal(delay = 0, repeat = false) {
   const ref = useRef(null);
   const [on, setOn] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -24,6 +24,11 @@ export default function useReveal(delay = 0) {
 
     const obs = new IntersectionObserver(
       ([e]) => {
+        if (repeat) {
+          setOn(e.isIntersecting);
+          return;
+        }
+
         if (e.isIntersecting) {
           setOn(true);
           obs.disconnect();
@@ -34,7 +39,7 @@ export default function useReveal(delay = 0) {
 
     obs.observe(el);
     return () => obs.disconnect();
-  }, [reduced]);
+  }, [reduced, repeat]);
 
   const style = reduced
     ? {}

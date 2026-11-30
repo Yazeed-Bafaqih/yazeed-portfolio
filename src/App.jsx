@@ -13,7 +13,6 @@ import QuickDock from "./components/QuickDock.jsx";
 import Toast from "./components/Toast.jsx";
 import { AppToolsProvider, useAppTools } from "./context/AppToolsContext.jsx";
 import useScrollProgress from "./hooks/useScrollProgress.js";
-import useReveal from "./hooks/useReveal.js";
 
 const SECTIONS = ["top", "about", "journey", "experience", "projects", "contact"];
 
@@ -44,15 +43,10 @@ function Portfolio() {
       <SectionRail sections={SECTIONS} />
       <div className="app-main">
         <Hero />
-        <Divider />
         <About />
-        <Divider />
         <Timeline />
-        <Divider />
         <Experience />
-        <Divider />
         <Projects />
-        <Divider />
         <Contact />
         <Footer />
       </div>
@@ -68,16 +62,5 @@ export default function App() {
     <AppToolsProvider>
       <Portfolio />
     </AppToolsProvider>
-  );
-}
-
-function Divider() {
-  const [ref, style, visible] = useReveal(0);
-  return (
-    <hr
-      ref={ref}
-      className={`section-divider${visible ? " is-visible" : ""}`}
-      style={visible ? {} : style}
-    />
   );
 }

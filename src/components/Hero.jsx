@@ -49,11 +49,6 @@ export default function Hero() {
           style={anim(0.14)}
         />
       </div>
-
-      <a href="#about" className="hero-scroll" style={anim(0.36)}>
-        <span className="hero-scroll__line" />
-        <span className="hero-scroll__text">scroll ↓</span>
-      </a>
     </section>
   );
 }
